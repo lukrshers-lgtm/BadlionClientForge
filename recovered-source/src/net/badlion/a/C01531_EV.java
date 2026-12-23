@@ -1,0 +1,29 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package net.badlion.a;
+
+import net.badlion.a.C01529_ET;
+
+public final class C01531_EV
+implements C01529_ET {
+    public static final C01529_ET aff = new C01531_EV();
+
+    private C01531_EV() {
+    }
+
+    @Override
+    public boolean a(CharSequence charSequence) {
+        for (int i = 0; i < charSequence.length(); ++i) {
+            if (this.g(charSequence.charAt(i))) continue;
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public boolean g(char c2) {
+        return c2 >= ' ' && c2 < '\u007f';
+    }
+}
+

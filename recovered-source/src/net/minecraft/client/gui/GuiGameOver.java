@@ -1,0 +1,119 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package net.minecraft.client.gui;
+
+import net.badlion.a.C03492_aPU;
+import net.badlion.a.C06227_yQ;
+import net.minecraft.client.gui.GuiButton;
+import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.GuiYesNo;
+import net.minecraft.client.gui.GuiYesNoCallback;
+import net.minecraft.client.renderer.GlStateManager;
+import net.minecraft.client.resources.I18n;
+import net.minecraft.util.EnumChatFormatting;
+
+public class GuiGameOver
+extends GuiScreen
+implements GuiYesNoCallback {
+    private int enableButtonsTimer;
+    private boolean field_146346_f = false;
+
+    @Override
+    public void initGui() {
+        this.buttonList.clear();
+        if (this.mc.theWorld.getWorldInfo().isHardcoreModeEnabled()) {
+            if (this.mc.isIntegratedServerRunning()) {
+                this.buttonList.add(new GuiButton(1, this.width / 2 - 100, this.height / 4 + 96, I18n.format("deathScreen.deleteWorld", new Object[0])));
+            } else {
+                this.buttonList.add(new GuiButton(1, this.width / 2 - 100, this.height / 4 + 96, I18n.format("deathScreen.leaveServer", new Object[0])));
+            }
+        } else {
+            this.buttonList.add(new GuiButton(0, this.width / 2 - 100, this.height / 4 + 72, I18n.format("deathScreen.respawn", new Object[0])));
+            this.buttonList.add(new GuiButton(1, this.width / 2 - 100, this.height / 4 + 96, I18n.format("deathScreen.titleScreen", new Object[0])));
+            if (this.mc.getSession() == null) {
+                ((GuiButton)this.buttonList.get((int)1)).enabled = false;
+            }
+        }
+        for (GuiButton guiButton : this.buttonList) {
+            guiButton.enabled = false;
+        }
+    }
+
+    @Override
+    protected void keyTyped(char c2, int n) {
+    }
+
+    @Override
+    protected void actionPerformed(GuiButton guiButton) {
+        switch (guiButton.id) {
+            case 0: {
+                this.mc.thePlayer.respawnPlayer();
+                this.mc.displayGuiScreen(null);
+                break;
+            }
+            case 1: {
+                if (this.mc.theWorld.getWorldInfo().isHardcoreModeEnabled()) {
+                    if (this.mc.theWorld != null) {
+                        this.mc.theWorld.sendQuittingDisconnectingPacket();
+                        this.mc.loadWorld(null);
+                    }
+                    this.mc.displayGuiScreen(new C03492_aPU(C06227_yQ.Aj()));
+                    break;
+                }
+                GuiYesNo guiYesNo = new GuiYesNo(this, I18n.format("deathScreen.quit.confirm", new Object[0]), "", I18n.format("deathScreen.titleScreen", new Object[0]), I18n.format("deathScreen.respawn", new Object[0]), 0);
+                this.mc.displayGuiScreen(guiYesNo);
+                guiYesNo.setButtonDelay(20);
+            }
+        }
+    }
+
+    @Override
+    public void confirmClicked(boolean bl, int n) {
+        if (bl) {
+            if (this.mc.theWorld != null) {
+                this.mc.theWorld.sendQuittingDisconnectingPacket();
+            }
+            this.mc.loadWorld(null);
+            this.mc.displayGuiScreen(new C03492_aPU(C06227_yQ.Aj()));
+        } else {
+            if (this.mc.thePlayer != null) {
+                this.mc.thePlayer.respawnPlayer();
+            }
+            this.mc.displayGuiScreen(null);
+        }
+    }
+
+    @Override
+    public void drawScreen(int n, int n2, float f2) {
+        this.drawGradientRect(0, 0, this.width, this.height, 0x60500000, -1602211792);
+        GlStateManager.pushMatrix();
+        GlStateManager.scale(2.0f, 2.0f, 2.0f);
+        boolean bl = this.mc.theWorld.getWorldInfo().isHardcoreModeEnabled();
+        String string = bl ? I18n.format("deathScreen.title.hardcore", new Object[0]) : I18n.format("deathScreen.title", new Object[0]);
+        this.drawCenteredString(this.fontRendererObj, string, this.width / 2 / 2, 30, 0xFFFFFF);
+        GlStateManager.popMatrix();
+        if (bl) {
+            this.drawCenteredString(this.fontRendererObj, I18n.format("deathScreen.hardcoreInfo", new Object[0]), this.width / 2, 144, 0xFFFFFF);
+        }
+        this.drawCenteredString(this.fontRendererObj, I18n.format("deathScreen.score", new Object[0]) + ": " + (Object)((Object)EnumChatFormatting.YELLOW) + this.mc.thePlayer.getScore(), this.width / 2, 100, 0xFFFFFF);
+        super.drawScreen(n, n2, f2);
+    }
+
+    @Override
+    public boolean doesGuiPauseGame() {
+        return false;
+    }
+
+    @Override
+    public void updateScreen() {
+        super.updateScreen();
+        ++this.enableButtonsTimer;
+        if (this.enableButtonsTimer == 20) {
+            for (GuiButton guiButton : this.buttonList) {
+                guiButton.enabled = true;
+            }
+        }
+    }
+}
+

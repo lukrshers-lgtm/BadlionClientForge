@@ -1,0 +1,34 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package net.badlion.a;
+
+import net.badlion.a.C03943_agL;
+import net.badlion.a.C03979_agv;
+import net.badlion.a.C03996_ahL;
+import net.badlion.a.C03997_ahM;
+
+class C03946_agO
+extends C03996_ahL<C03979_agv> {
+    final /* synthetic */ C03943_agL bej;
+
+    C03946_agO(C03943_agL c03943_agL, C03997_ahM c03997_ahM, boolean bl) {
+        this.bej = c03943_agL;
+        super(c03997_ahM, bl);
+    }
+
+    public double b(C03979_agv c03979_agv) {
+        return c03979_agv.aAf();
+    }
+
+    @Override
+    public C03979_agv a(C03979_agv c03979_agv, double d) {
+        return new C03979_agv(c03979_agv.aAd(), c03979_agv.aAe(), (float)d);
+    }
+
+    @Override
+    public /* synthetic */ double E(Object object) {
+        return this.b((C03979_agv)((Object)object));
+    }
+}
+

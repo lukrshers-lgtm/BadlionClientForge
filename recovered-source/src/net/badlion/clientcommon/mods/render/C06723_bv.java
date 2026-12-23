@@ -1,0 +1,30 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  org.apache.commons.lang3.mutable.MutableBoolean
+ */
+package net.badlion.clientcommon.mods.render;
+
+import net.badlion.clientcommon.mods.render.C06720_bs;
+import net.badlion.clientcommon.util.C07049_cx;
+import org.apache.commons.lang3.mutable.MutableBoolean;
+
+class C06723_bv
+implements C07049_cx<MutableBoolean> {
+    final /* synthetic */ C06720_bs ccA;
+
+    C06723_bv(C06720_bs c06720_bs) {
+        this.ccA = c06720_bs;
+    }
+
+    public void g(MutableBoolean mutableBoolean) {
+        this.ccA.refreshSettingsPage();
+    }
+
+    @Override
+    public /* synthetic */ void update(Object object) {
+        this.g((MutableBoolean)object);
+    }
+}
+

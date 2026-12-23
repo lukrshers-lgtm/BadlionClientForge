@@ -1,0 +1,29 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package net.badlion.a;
+
+public enum C03191_aJl {
+    TALKING,
+    CHANNEL_CREATED,
+    CHANNEL_MOVED,
+    CHANNEL_CHANGED,
+    CHANNEL_SUB,
+    CHANNEL_DELETED,
+    USER_SWITCH,
+    MIC_MUTED,
+    MIC_UNMUTED,
+    SOUND_MUTED,
+    SOUND_UNMUTED,
+    CHAT_MESSAGE,
+    USER_CHANGED,
+    TALK_GRANTED,
+    TALK_REVOKED,
+    USER_CONNECT,
+    USER_DISCONNECT,
+    SERVER_NAME,
+    CLEAR,
+    SELF;
+
+}
+

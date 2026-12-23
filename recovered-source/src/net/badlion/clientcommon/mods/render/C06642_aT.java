@@ -1,0 +1,33 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package net.badlion.clientcommon.mods.render;
+
+import java.util.Map;
+import net.badlion.a.C05125_db;
+import net.badlion.clientcommon.mods.render.C06639_aQ;
+import net.badlion.clientcommon.mods.render.C06643_aU;
+import net.badlion.clientcommon.util.C07049_cx;
+import net.badlion.clientcommon.util.C07068_t;
+
+class C06642_aT
+implements C07049_cx<C07068_t.N08665_a> {
+    final /* synthetic */ C06639_aQ cbQ;
+
+    C06642_aT(C06639_aQ c06639_aQ) {
+        this.cbQ = c06639_aQ;
+    }
+
+    public void a(C07068_t.N08665_a n08665_a) {
+        if (!n08665_a.isSuccess()) {
+            return;
+        }
+        C06639_aQ.a(this.cbQ, (Map)C05125_db.iQ.fromJson(n08665_a.getContent(), new C06643_aU(this).getType()));
+    }
+
+    @Override
+    public /* synthetic */ void update(Object object) {
+        this.a((C07068_t.N08665_a)object);
+    }
+}
+

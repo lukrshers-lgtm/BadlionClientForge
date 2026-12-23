@@ -1,0 +1,62 @@
+name: Import recovered Badlion Java sources
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-java:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out BadlionClientForge
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Check out recovered source repository
+        uses: actions/checkout@v4
+        with:
+          repository: lukrshers-lgtm/badlion-189-recovered
+          ref: main
+          path: badlion-recovered-upstream
+
+      - name: Copy all Java files while preserving their paths
+        shell: bash
+        run: |
+          mkdir -p recovered-source
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil
+
+          source = Path("badlion-recovered-upstream")
+          destination = Path("recovered-source")
+          copied = 0
+
+          for java_file in source.rglob("*.java"):
+              if ".git" in java_file.parts:
+                  continue
+              relative = java_file.relative_to(source)
+              target = destination / relative
+              target.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(java_file, target)
+              copied += 1
+
+          print(f"Copied {copied} Java source files.")
+          if copied != 7439:
+              raise SystemExit(f"Expected 7439 Java files, found {copied}; stopping without committing.")
+          PY
+
+      - name: Commit imported source files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add recovered-source/
+          if git diff --cached --quiet; then
+            echo "No source changes to commit."
+          else
+            git commit -m "Import recovered Badlion Java source files"
+            git push origin HEAD:main
+          fi
